@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.env
+backend/leadforge.db
+backend/*.db
+leadforge.db
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/coverage/
+*.tsbuildinfo
+
+# Evaluation run artefacts (reports are regenerated; keep dataset + prompts)
+evaluation/results/*
+!evaluation/results/.gitkeep
+!evaluation/results/*.md
+evaluation/reports/*.json
+evaluation/reports/*.csv
+
+# Misc
+.DS_Store
+*.log
+.freebuff/

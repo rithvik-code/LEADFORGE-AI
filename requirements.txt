@@ -1,0 +1,15 @@
+# Versions chosen for Python 3.14 compatibility (wheels available). Minimum bounds keep installs portable.
+fastapi>=0.141.1
+uvicorn[standard]>=0.52.4
+sqlalchemy>=2.0.52
+alembic>=1.20.1
+pydantic>=2.13.4
+pydantic-settings>=2.15.0
+email-validator>=2.4.0
+httpx>=0.28.1
+python-dotenv>=1.2.3
+pytest>=9.1.1
+pytest-asyncio>=1.5.0
+scikit-learn>=1.9.1
+pandas>=3.0.5
+psycopg[binary]>=3.3.10
