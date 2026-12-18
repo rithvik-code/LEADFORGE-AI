@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: leadforge-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_PROVIDER
+        value: auto
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: LLM_TIMEOUT_SECONDS
+        value: "30"
+      - key: LLM_MAX_RETRIES
+        value: "2"
+      - key: PROMPT_VERSION
+        value: v2
+      - key: LOW_CONFIDENCE_THRESHOLD
+        value: "0.58"
+      - key: MIN_BUDGET_INR
+        value: "25000"
+      - key: AUTO_SEND_FOLLOWUPS
+        value: "true"
+      - key: MAX_AUTOMATED_MESSAGES
+        value: "3"
+      - key: MAX_ERROR_RETRIES
+        value: "3"
+      - key: BOOKING_URL
+        value: https://meet.example.com/leadforge-consultation
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://leadforge-ai-eight-delta.vercel.app

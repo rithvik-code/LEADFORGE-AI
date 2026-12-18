@@ -29,3 +29,5 @@ evaluation/reports/*.csv
 .DS_Store
 *.log
 .freebuff/
+.vercel/
+frontend/.vercel/

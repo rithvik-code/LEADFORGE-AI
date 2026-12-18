@@ -147,6 +147,26 @@ The database also stores evaluation runs created through the UI or CLI. Run numb
 
 ---
 
+## Deployment (GitHub + Vercel + Render + Supabase)
+
+Production deployment files are included:
+
+- `render.yaml` — Render Blueprint for the FastAPI backend (`leadforge-api`). It runs `alembic upgrade head` before starting Uvicorn.
+- `frontend/vercel.json` — Vercel SPA rewrite for the Vite frontend.
+- `backend/alembic/versions/a1b2c3d4e5f6_advanced_intelligence_tables.py` — migration for the advanced-intelligence tables.
+- `.github/workflows/ci.yml` — GitHub Actions checks for backend tests and frontend typecheck, tests and build.
+
+Step-by-step setup, connection-string guidance and environment variables are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Short version:
+
+1. Create a Supabase project and copy the **Session pooler** connection string (port `5432`).
+2. In Render, create a Blueprint from this GitHub repository. Set `DATABASE_URL`, `CORS_ORIGINS`, and optionally `ADMIN_API_KEY` and `LLM_API_KEY`.
+3. In Vercel, import this repository with Root Directory `frontend` and set `VITE_API_BASE_URL=https://<render-service>.onrender.com/api/v1`.
+4. Push to `main` to auto-deploy both services.
+
+---
+
 ## Quick start (Windows PowerShell)
 
 Prerequisites installed in this workspace: Python 3.14.6, Node.js v24.19.0, npm 11.17.0.
